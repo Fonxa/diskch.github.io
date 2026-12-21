@@ -5,9 +5,7 @@
     <title>Perplox's Website</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -18,19 +16,6 @@
             padding: 30px;
         }
 
-        /* Left-side image */
-        .left-image {
-            position: fixed;
-            left: 25px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 220px;
-            max-height: 70vh;
-            object-fit: contain;
-            z-index: 2;
-        }
-
-        /* Moving background */
         body::before {
             content: "";
             position: fixed;
@@ -42,7 +27,6 @@
             animation: moveDown 35s linear infinite alternate;
         }
 
-        /* Background fade */
         body::after {
             content: "";
             position: fixed;
@@ -50,74 +34,71 @@
             z-index: -1;
             background: linear-gradient(
                 to bottom,
-                rgba(16, 24, 39, 0.1) 40%,
-                rgba(16, 24, 39, 0.5) 75%,
+                rgba(16,24,39,0.1) 40%,
+                rgba(16,24,39,0.5) 75%,
                 #101827 100%
             );
             pointer-events: none;
         }
 
         @keyframes moveDown {
-            from {
-                transform: translateY(-8%);
-            }
-            to {
-                transform: translateY(8%);
-            }
+            from { transform: translateY(-8%); }
+            to { transform: translateY(8%); }
         }
 
-        /* Main content */
+        .left-image {
+            position: fixed;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 220px;
+            max-height: 70vh;
+            object-fit: contain;
+            z-index: 2;
+        }
+
+        /* TAB BAR */
+        .tabs {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            display: inline-block;
+            background: rgba(20, 35, 55, 0.85);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 7px;
+        }
+
+        .tab:hover {
+            background: rgba(100, 140, 180, 0.8);
+        }
+
+        .tab.active {
+            background: rgba(100, 160, 210, 0.85);
+            border-color: white;
+        }
+
         .content {
             position: relative;
             z-index: 3;
             margin-left: 270px;
         }
 
-        /* Tabs */
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
-            border-bottom: 1px solid rgba(255,255,255,0.3);
-        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
 
-        .tab {
-            background: rgba(255,255,255,0.12);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.25);
-            padding: 12px 22px;
-            cursor: pointer;
-            font-size: 16px;
-            border-radius: 8px 8px 0 0;
-        }
+        a { color: #9bdcff; }
+        a:hover { color: white; }
 
-        .tab:hover {
-            background: rgba(255,255,255,0.25);
-        }
-
-        .tab.active {
-            background: rgba(255,255,255,0.3);
-            border-bottom: 2px solid white;
-        }
-
-        /* Tab content */
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        a {
-            color: #9bdcff;
-        }
-
-        a:hover {
-            color: white;
-        }
-
-        /* Shitty links button */
         .shitty-links {
             display: inline-block;
             margin-top: 35px;
@@ -130,10 +111,6 @@
             padding: 0;
         }
 
-        .shitty-links:hover {
-            color: white;
-        }
-
         #hidden-links {
             display: none;
             margin-top: 12px;
@@ -143,16 +120,11 @@
 
 <body>
 
-    <img
-        src="Gemini_Generated_Image.png"
-        class="left-image"
-        alt="Decorative image"
-    >
+    <img src="Gemini_Generated_Image.png" class="left-image" alt="Decorative image">
 
     <div class="content">
 
-        <!-- Navigation tabs -->
-        <div class="tabs">
+        <nav class="tabs">
             <button class="tab active" onclick="showTab('welcome', this)">
                 Welcome!
             </button>
@@ -160,43 +132,30 @@
             <button class="tab" onclick="showTab('links', this)">
                 Links
             </button>
-        </div>
+        </nav>
 
-        <!-- Welcome tab -->
-        <div id="welcome" class="tab-content active">
-            <h1>Welcome to my website!</h1>
-            <p>Hosted on Arch Linux with Nginx!</p>
-            <p>Powered by Cloudflare Tunnel.</p>
-        </div>
+        <main>
+            <section id="welcome" class="tab-content active">
+                <h1>Welcome to my website!</h1>
+                <p>Hosted on Arch Linux with Nginx!</p>
+                <p>Powered by Cloudflare Tunnel.</p>
+            </section>
 
-        <!-- Links tab -->
-        <div id="links" class="tab-content">
-            <h1>Links</h1>
+            <section id="links" class="tab-content">
+                <h1>Links</h1>
 
-            <p>
-                <a href="https://www.youtube.com/@Diskch" target="_blank">
-                    YouTube
-                </a>
-            </p>
+                <p><a href="https://www.youtube.com/@Diskch" target="_blank">YouTube</a></p>
+                <p><a href="https://github.com/Fonxa" target="_blank">GitHub</a></p>
 
-            <p>
-                <a href="https://github.com/Fonxa" target="_blank">
-                    GitHub
-                </a>
-            </p>
+                <button class="shitty-links" onclick="toggleShittyLinks()">
+                    shitty links, very shit channels of mine.
+                </button>
 
-            <button class="shitty-links" onclick="toggleShittyLinks()">
-                shitty links, very shit channels of mine.
-            </button>
-
-            <div id="hidden-links">
-                <p>
-                    <a href="https://www.tiktok.com/@ibytecachyos" target="_blank">
-                        TikTok
-                    </a>
-                </p>
-            </div>
-        </div>
+                <div id="hidden-links">
+                    <p><a href="https://www.tiktok.com/@ibytecachyos" target="_blank">TikTok</a></p>
+                </div>
+            </section>
+        </main>
 
     </div>
 
@@ -216,12 +175,8 @@
 
         function toggleShittyLinks() {
             const links = document.getElementById("hidden-links");
-
-            if (links.style.display === "block") {
-                links.style.display = "none";
-            } else {
-                links.style.display = "block";
-            }
+            links.style.display =
+                links.style.display === "block" ? "none" : "block";
         }
     </script>
 
