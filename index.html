@@ -1,8 +1,58 @@
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Perplox's Website</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        /* Moving background image */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -15%;
+            z-index: -2;
+            background-image: url("joshua-woroniecki-3mXIZP6_6zY-unsplash.jpg");
+            background-size: cover;
+            background-position: center;
+            animation: moveDown 35s linear infinite alternate;
+        }
+
+        /* Fade gradient */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                to bottom,
+                rgba(16, 24, 39, 0.1) 40%,
+                rgba(16, 24, 39, 0.5) 75%,
+                #101827 100%
+            );
+            pointer-events: none;
+        }
+
+        @keyframes moveDown {
+            from {
+                transform: translateY(-8%);
+            }
+            to {
+                transform: translateY(8%);
+            }
+        }
+    </style>
 </head>
+
 <body>
     <h1>Welcome to my website!</h1>
     <p>Hosted on Arch Linux with Nginx!</p>
