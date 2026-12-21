@@ -5,7 +5,9 @@
     <title>Perplox's Website</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -57,18 +59,22 @@
             z-index: 2;
         }
 
+        .content {
+            position: relative;
+            z-index: 3;
+            margin-left: 270px;
+        }
+
         /* TAB BAR */
         .tabs {
-            position: relative;
-            z-index: 10;
             display: flex;
+            flex-wrap: wrap;
             gap: 8px;
             width: 100%;
             margin-bottom: 25px;
         }
 
         .tab {
-            display: inline-block;
             background: rgba(20, 35, 55, 0.85);
             color: white;
             border: 1px solid rgba(255,255,255,0.5);
@@ -87,18 +93,24 @@
             border-color: white;
         }
 
-        .content {
-            position: relative;
-            z-index: 3;
-            margin-left: 270px;
+        /* TAB CONTENT */
+        .tab-content {
+            display: none;
         }
 
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
+        .tab-content.active {
+            display: block;
+        }
 
-        a { color: #9bdcff; }
-        a:hover { color: white; }
+        a {
+            color: #9bdcff;
+        }
 
+        a:hover {
+            color: white;
+        }
+
+        /* SHITTY LINKS */
         .shitty-links {
             display: inline-block;
             margin-top: 35px;
@@ -111,19 +123,57 @@
             padding: 0;
         }
 
+        .shitty-links:hover {
+            color: white;
+        }
+
         #hidden-links {
             display: none;
             margin-top: 12px;
+        }
+
+        /* DOWNLOADS */
+        .download-list {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 500px;
+        }
+
+        .download-item {
+            display: block;
+            padding: 15px;
+            background: rgba(20, 35, 55, 0.75);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .download-item:hover {
+            background: rgba(100, 140, 180, 0.65);
+        }
+
+        .download-item small {
+            display: block;
+            color: #c5d5e5;
+            margin-top: 5px;
         }
     </style>
 </head>
 
 <body>
 
-    <img src="Gemini_Generated_Image.png" class="left-image" alt="Decorative image">
+    <img
+        src="Gemini_Generated_Image.png"
+        class="left-image"
+        alt="Decorative image"
+    >
 
     <div class="content">
 
+        <!-- NAVIGATION -->
         <nav class="tabs">
             <button class="tab active" onclick="showTab('welcome', this)">
                 Welcome!
@@ -132,30 +182,85 @@
             <button class="tab" onclick="showTab('links', this)">
                 Links
             </button>
+
+            <button class="tab" onclick="showTab('downloads', this)">
+                Downloads
+            </button>
         </nav>
 
-        <main>
-            <section id="welcome" class="tab-content active">
-                <h1>Welcome to my website!</h1>
-                <p>Hosted on Arch Linux with Nginx!</p>
-                <p>Powered by Cloudflare Tunnel.</p>
-            </section>
+        <!-- WELCOME -->
+        <section id="welcome" class="tab-content active">
+            <h1>Welcome to my website!</h1>
+            <p>Hosted on Arch Linux with Nginx!</p>
+            <p>Powered by Cloudflare Tunnel.</p>
+        </section>
 
-            <section id="links" class="tab-content">
-                <h1>Links</h1>
+        <!-- LINKS -->
+        <section id="links" class="tab-content">
+            <h1>Links</h1>
 
-                <p><a href="https://www.youtube.com/@Diskch" target="_blank">YouTube</a></p>
-                <p><a href="https://github.com/Fonxa" target="_blank">GitHub</a></p>
+            <p>
+                <a href="https://www.youtube.com/@Diskch" target="_blank" rel="noopener noreferrer">
+                    YouTube
+                </a>
+            </p>
 
-                <button class="shitty-links" onclick="toggleShittyLinks()">
-                    shitty links, very shit channels of mine.
-                </button>
+            <p>
+                <a href="https://github.com/Fonxa" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a>
+            </p>
 
-                <div id="hidden-links">
-                    <p><a href="https://www.tiktok.com/@ibytecachyos" target="_blank">TikTok</a></p>
-                </div>
-            </section>
-        </main>
+            <button class="shitty-links" onclick="toggleShittyLinks()">
+                shitty links, very shit channels of mine.
+            </button>
+
+            <div id="hidden-links">
+                <p>
+                    <a href="https://www.tiktok.com/@ibytecachyos" target="_blank" rel="noopener noreferrer">
+                        TikTok
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        <!-- DOWNLOADS -->
+        <section id="downloads" class="tab-content">
+            <h1>Downloads</h1>
+            <p>Files from my repository. Pick your download! :3</p>
+
+            <div class="download-list">
+
+                <a class="download-item"
+                   href="Quadroxide.exe"
+                   download>
+                    Quadroxide.exe
+                    <small>Windows executable</small>
+                </a>
+
+                <a class="download-item"
+                   href="aremiolerpod.zip"
+                   download>
+                    aremiolerpod.zip
+                    <small>ZIP archive</small>
+                </a>
+
+                <a class="download-item"
+                   href="kroza2.0%20peys.exe"
+                   download>
+                    kroza2.0 peys.exe
+                    <small>Windows executable</small>
+                </a>
+
+                <a class="download-item"
+                   href="solesium.exe"
+                   download>
+                    solesium.exe
+                    <small>Windows executable</small>
+                </a>
+
+            </div>
+        </section>
 
     </div>
 
@@ -175,6 +280,7 @@
 
         function toggleShittyLinks() {
             const links = document.getElementById("hidden-links");
+
             links.style.display =
                 links.style.display === "block" ? "none" : "block";
         }
