@@ -5,16 +5,10 @@
     <title>Perplox's Website</title>
 
     <style>
-        .left-image {
-    position: fixed;
-    left: 25px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 220px;
-    max-height: 70vh;
-    object-fit: contain;
-    z-index: 1;
-}
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             min-height: 100vh;
@@ -22,16 +16,19 @@
             color: white;
             font-family: Arial, sans-serif;
             padding: 30px;
-            box-sizing: border-box;
         }
 
-        body {
-            <img
-    src="Gemini_Generated_Image.png"
-    class="left-image"
-    alt="Decorative image"
->
-            }
+        /* Left-side image */
+        .left-image {
+            position: fixed;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 220px;
+            max-height: 70vh;
+            object-fit: contain;
+            z-index: 2;
+        }
 
         /* Moving background image */
         body::before {
@@ -72,6 +69,12 @@
 </head>
 
 <body>
+    <img
+        src="Gemini_Generated_Image.png"
+        class="left-image"
+        alt="Decorative image"
+    >
+
     <h1>Welcome to my website!</h1>
     <p>Hosted on Arch Linux with Nginx!</p>
     <p>Powered by Cloudflare Tunnel.</p>
