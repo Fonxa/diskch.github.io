@@ -30,7 +30,7 @@
             z-index: 2;
         }
 
-        /* Moving background image */
+        /* Moving background */
         body::before {
             content: "";
             position: fixed;
@@ -42,7 +42,7 @@
             animation: moveDown 35s linear infinite alternate;
         }
 
-        /* Fade gradient */
+        /* Background fade */
         body::after {
             content: "";
             position: fixed;
@@ -65,18 +65,165 @@
                 transform: translateY(8%);
             }
         }
+
+        /* Main content */
+        .content {
+            position: relative;
+            z-index: 3;
+            margin-left: 270px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .tab {
+            background: rgba(255,255,255,0.12);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 12px 22px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .tab.active {
+            background: rgba(255,255,255,0.3);
+            border-bottom: 2px solid white;
+        }
+
+        /* Tab content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        a {
+            color: #9bdcff;
+        }
+
+        a:hover {
+            color: white;
+        }
+
+        /* Shitty links button */
+        .shitty-links {
+            display: inline-block;
+            margin-top: 35px;
+            cursor: pointer;
+            color: #b8c9dc;
+            text-decoration: underline;
+            background: none;
+            border: none;
+            font: inherit;
+            padding: 0;
+        }
+
+        .shitty-links:hover {
+            color: white;
+        }
+
+        #hidden-links {
+            display: none;
+            margin-top: 12px;
+        }
     </style>
 </head>
 
 <body>
+
     <img
         src="Gemini_Generated_Image.png"
         class="left-image"
         alt="Decorative image"
     >
 
-    <h1>Welcome to my website!</h1>
-    <p>Hosted on Arch Linux with Nginx!</p>
-    <p>Powered by Cloudflare Tunnel.</p>
+    <div class="content">
+
+        <!-- Navigation tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('welcome', this)">
+                Welcome!
+            </button>
+
+            <button class="tab" onclick="showTab('links', this)">
+                Links
+            </button>
+        </div>
+
+        <!-- Welcome tab -->
+        <div id="welcome" class="tab-content active">
+            <h1>Welcome to my website!</h1>
+            <p>Hosted on Arch Linux with Nginx!</p>
+            <p>Powered by Cloudflare Tunnel.</p>
+        </div>
+
+        <!-- Links tab -->
+        <div id="links" class="tab-content">
+            <h1>Links</h1>
+
+            <p>
+                <a href="https://www.youtube.com/@Diskch" target="_blank">
+                    YouTube
+                </a>
+            </p>
+
+            <p>
+                <a href="https://github.com/Fonxa" target="_blank">
+                    GitHub
+                </a>
+            </p>
+
+            <button class="shitty-links" onclick="toggleShittyLinks()">
+                shitty links, very shit channels of mine.
+            </button>
+
+            <div id="hidden-links">
+                <p>
+                    <a href="https://www.tiktok.com/@ibytecachyos" target="_blank">
+                        TikTok
+                    </a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showTab(tabId, button) {
+            document.querySelectorAll(".tab-content").forEach(tab => {
+                tab.classList.remove("active");
+            });
+
+            document.querySelectorAll(".tab").forEach(tab => {
+                tab.classList.remove("active");
+            });
+
+            document.getElementById(tabId).classList.add("active");
+            button.classList.add("active");
+        }
+
+        function toggleShittyLinks() {
+            const links = document.getElementById("hidden-links");
+
+            if (links.style.display === "block") {
+                links.style.display = "none";
+            } else {
+                links.style.display = "block";
+            }
+        }
+    </script>
+
 </body>
 </html>
